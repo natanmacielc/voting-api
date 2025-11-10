@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  app:
+    build: ./
+    container_name: app
+    environment:
+      - DB_HOST=db:5432
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db
+  db:
+    container_name: db
+    image: postgres:15
+    environment:
+      POSTGRES_DB: voting
+      POSTGRES_USER: dbuser
+      POSTGRES_PASSWORD: dbpassword
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: always
+volumes:
+  postgres_data:

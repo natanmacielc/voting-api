@@ -1,0 +1,11 @@
+spring:
+  application.name: voting
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/voting
+    username: dbuser
+    password: dbpassword
+    driver-class-name: org.postgresql.Driver
