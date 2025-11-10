@@ -11,6 +11,7 @@ public class AgendaResponseMapper implements Mapper<Agenda, AgendaResponseDTO> {
                 .id(input.getId())
                 .name(input.getName())
                 .description(input.getDescription())
+                .isActive(input.getIsActive())
                 .createdAt(input.getCreatedAt())
                 .build();
     }

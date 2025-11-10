@@ -8,13 +8,14 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class SessionRequestMapper implements Mapper<SessionRequestDTO, Session> {
-    private static final Long DEFAULT_DURATION = 60000L;
+    private static final Long DEFAULT_DURATION = 60L;
     @Override
     public Session map(SessionRequestDTO input) {
-        final Long duration = Objects.nonNull(input.getDurationInMs()) && input.getDurationInMs() > 0 ?
-                input.getDurationInMs() : DEFAULT_DURATION;
+        final Long duration = Objects.nonNull(input) && input.getDurationInS() > 0 ?
+                input.getDurationInS() : DEFAULT_DURATION;
         return Session.builder()
                 .duration(duration)
+                .isActive(true)
                 .createdAt(LocalDateTime.now())
                 .build();
     }

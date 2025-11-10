@@ -14,9 +14,11 @@ public class SessionResponseMapper implements Mapper<Session, SessionResponseDTO
                 .agenda(AgendaResponseDTO.builder()
                         .id(input.getAgenda().getId())
                         .name(input.getAgenda().getName())
+                        .isActive(input.getAgenda().getIsActive())
                         .createdAt(input.getAgenda().getCreatedAt())
                         .description(input.getAgenda().getDescription())
                         .build())
+                .isActive(input.getIsActive())
                 .createdAt(input.getCreatedAt())
                 .build();
     }

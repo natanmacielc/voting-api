@@ -12,6 +12,7 @@ public class AgendaRequestMapper implements Mapper<AgendaRequestDTO, Agenda> {
         return Agenda.builder()
                 .name(input.getName())
                 .description(input.getDescription())
+                .isActive(true)
                 .createdAt(LocalDateTime.now())
                 .build();
     }

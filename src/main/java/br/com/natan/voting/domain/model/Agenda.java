@@ -3,7 +3,6 @@ package br.com.natan.voting.domain.model;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
@@ -12,7 +11,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.Set;
+import java.util.List;
+
+import static jakarta.persistence.GenerationType.IDENTITY;
 
 @Entity
 @Data
@@ -21,7 +22,7 @@ import java.util.Set;
 @AllArgsConstructor
 public class Agenda {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = IDENTITY)
     private Long id;
 
     @Column(nullable = false)
@@ -31,8 +32,11 @@ public class Agenda {
     private String description;
 
     @Column
+    private Boolean isActive;
+
+    @Column
     private LocalDateTime createdAt;
 
     @OneToMany(mappedBy = "agenda")
-    private Set<Session> sessions;
+    private List<Session> sessions;
 }

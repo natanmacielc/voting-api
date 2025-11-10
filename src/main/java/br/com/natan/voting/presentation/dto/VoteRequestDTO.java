@@ -7,6 +7,7 @@ import lombok.Data;
 @Data
 public class VoteRequestDTO {
     @NotBlank
+    @NotNull
     private String associateId;
 
     @NotNull

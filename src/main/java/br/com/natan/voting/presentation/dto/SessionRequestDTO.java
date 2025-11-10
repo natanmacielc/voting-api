@@ -1,8 +1,10 @@
 package br.com.natan.voting.presentation.dto;
 
+import jakarta.validation.constraints.Positive;
 import lombok.Data;
 
 @Data
 public class SessionRequestDTO {
-    private Long durationInMs;
+    @Positive
+    private Long durationInS;
 }
